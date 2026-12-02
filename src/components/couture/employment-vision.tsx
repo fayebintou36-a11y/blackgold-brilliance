@@ -25,6 +25,20 @@ const photos = [
   { src: e4.url, alt: 'Machine à broder avec écran de commande', w: 1280, h: 960 },
 ]
 
+function tilt(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== 'mouse') return
+  const el = e.currentTarget, r = el.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
+  el.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`)
+  el.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`)
+  el.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`)
+  el.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`)
+}
+function untilt(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget
+  el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg')
+}
+
 export function EmploymentVision() {
   const ref = useRef<HTMLElement>(null)
   const [visible, setVisible] = useState(false)
@@ -38,14 +52,23 @@ export function EmploymentVision() {
   }, [])
   return (
     <section ref={ref} className={`nve-section ${visible ? 'is-visible' : ''}`} aria-labelledby="nve-title">
+      <div className="nve-orbs" aria-hidden="true"><span /><span /><span /></div>
+      <div className="nve-top">
       <div className="nve-head">
         <span className="nve-eyebrow"><span className="nve-dot" />NOUVELLE VISION DE L’EMPLOI</span>
         <h2 id="nve-title">Créer des emplois,<br /><em>former les talents de demain.</em></h2>
         <p>Omar Wally Fashion s’engage pour l’emploi des jeunes : un atelier équipé de machines à broder modernes, où l’on forme, où l’on embauche, et où le savoir-faire sénégalais se transmet.</p>
       </div>
+      <div className="nve-cube-wrap" aria-hidden="true">
+        <div className="nve-cube">
+          {[e5.url, e7.url, e1.url, e6.url, e2.url, e3.url].map((u, i) => <span key={u} className={`nve-face nve-face-${i + 1}`} style={{ backgroundImage: `url(${u})` }} />)}
+        </div>
+        <div className="nve-cube-shadow" />
+      </div>
+      </div>
       <div className="nve-pillars">
         {pillars.map((p, i) => (
-          <article key={p.title} className="nve-pillar" style={{ ['--d' as string]: `${i * 110}ms` }}>
+          <article key={p.title} className="nve-pillar nve-tilt" onPointerMove={tilt} onPointerLeave={untilt} style={{ ['--d' as string]: `${i * 110}ms` }}>
             <span className="nve-icon"><p.Icon size={22} /></span>
             <span className="nve-num">0{i + 1}</span>
             <h3>{p.title}</h3>
@@ -55,7 +78,7 @@ export function EmploymentVision() {
       </div>
       <div className="nve-mosaic">
         {photos.map((p, i) => (
-          <figure key={p.src} className={`nve-photo nve-photo-${i + 1}`} style={{ ['--d' as string]: `${i * 90}ms` }}>
+          <figure key={p.src} className={`nve-photo nve-tilt nve-photo-${i + 1}`} onPointerMove={tilt} onPointerLeave={untilt} style={{ ['--d' as string]: `${i * 90}ms` }}>
             <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
           </figure>
         ))}
