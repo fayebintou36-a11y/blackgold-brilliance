@@ -23,13 +23,5 @@ function Contact() {
         <Button variant="ghost" asChild className="contact-channel"><Link to="/rendez-vous"><span className="contact-channel-icon"><CalendarDays/></span><span className="contact-channel-copy"><small>VOTRE PROCHAINE CRÉATION</small><strong>Prenons rendez-vous</strong><span>Un échange autour de votre tenue.</span></span><ArrowUpRight className="contact-channel-arrow"/></Link></Button>
       </div>
     </section>
-    <section className="contact-details" aria-labelledby="contact-details-title">
-      <div className="contact-details-heading"><span className="eyebrow">VOTRE PROJET, DANS LES DÉTAILS</span><h2 id="contact-details-title">L’allure se dessine ensemble.</h2></div>
-      <div className="contact-details-grid">
-        <div><span className="contact-detail-number">01</span><h3>Votre occasion</h3><p>Mariage, cérémonie ou élégance au quotidien : une tenue à l’image du moment.</p></div>
-        <div><span className="contact-detail-number">02</span><h3>Votre inspiration</h3><p>Une couleur, un tissu, une broderie ou une photo qui exprime votre style.</p></div>
-        <div><span className="contact-detail-number">03</span><h3>Vos souhaits</h3><p>Votre budget et la date envisagée pour imaginer ensemble votre création.</p></div>
-      </div>
-    </section>
   </Site>
 }
