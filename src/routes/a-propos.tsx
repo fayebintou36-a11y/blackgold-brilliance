@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowUpRight, Scissors } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Site, PageIntro, AppointmentBand, pageHead } from '@/components/couture/site'
+import { Site, AppointmentBand, pageHead } from '@/components/couture/site'
 import hero from '@/assets/a-propos-bazin-bleu.jpeg.asset.json'
 
 const pillars = [
@@ -14,7 +14,6 @@ export const Route = createFileRoute('/a-propos')({ head: () => pageHead('La mai
 
 function About() {
   return <Site>
-    <PageIntro title="Une signature unique." eyebrow="LA MAISON OMAR WALLY" description="Une vision de la couture, nourrie par l’élégance et l’attention portée à chaque détail." />
     <section className="editorial-section about-grid about-legend">
       <div className="about-legend-copy">
         <span className="eyebrow">L’ÉLÉGANCE DANS CHAQUE DÉTAIL</span>
