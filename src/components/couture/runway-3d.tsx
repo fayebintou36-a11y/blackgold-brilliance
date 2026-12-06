@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { usePhotoShow } from './use-photo-show'
+import { PhotoShowControls } from './photo-show-controls'
+import { PhotoLightbox } from './photo-lightbox'
 import d1 from '@/assets/defile/defile-1.jpeg.asset.json'
 import d2 from '@/assets/defile/defile-2.jpeg.asset.json'
 import d3 from '@/assets/defile/defile-3.jpeg.asset.json'
@@ -22,7 +25,7 @@ import d19 from '@/assets/defile/defile-19.jpeg.asset.json'
 import d20 from '@/assets/defile/defile-20.jpeg.asset.json'
 
 export type RunwayLook={src:string;title:string;alt:string}
-const looks: RunwayLook[] = [
+export const runwayLooks: RunwayLook[] = [
   { src: d1.url, title: 'Grand boubou noir', alt: 'Homme en grand boubou noir à motifs géométriques dorés et blancs' },
   { src: d2.url, title: 'Bazin noir brodé or', alt: 'Femme en boubou bazin noir brodé d’or, bras ouverts' },
   { src: d3.url, title: 'Duo cérémonie', alt: 'Deux hommes en grands boubous violet et ivoire brodés' },
@@ -45,25 +48,21 @@ const looks: RunwayLook[] = [
   { src: d20.url, title: 'Noir majestueux', alt: 'Homme en grand boubou noir assis dans un salon' },
 ]
 
-export function Runway3D({items=looks,eyebrow='LE DÉFILÉ',title='Sur le podium Omar Wally',copy='Une sélection de nos tenues, présentée comme sur un podium.'}:{items?:RunwayLook[];eyebrow?:string;title?:string;copy?:string}={}) {
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
+export function Runway3D({items=runwayLooks,eyebrow='LE DÉFILÉ',title='Sur le podium Omar Wally',copy='Le mouvement révèle la coupe. La lumière révèle la broderie.'}:{items?:RunwayLook[];eyebrow?:string;title?:string;copy?:string}={}) {
+  const show = usePhotoShow(items.length)
+  const [selected, setSelected] = useState<number | null>(null)
+  const active = show.current
   const n = items.length
-  useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = window.setInterval(() => setActive((a) => (a + 1) % n), 4200)
-    return () => window.clearInterval(t)
-  }, [paused, n])
-  const go = (d: number) => setActive((a) => (a + d + n) % n)
+  if (!n) return null
 
   return (
-    <section className="runway-section" aria-label={title}>
+    <section ref={show.stage} className="runway-section couture-show" aria-label={title}>
       <div className="runway-head">
         <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
         <p>{copy}</p>
       </div>
-      <div className="runway-stage" onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
+      <div className="runway-stage" {...show.gestures}>
         <div className="runway-floor" aria-hidden="true" />
         {items.map((l, i) => {
           let off = i - active
@@ -71,36 +70,29 @@ export function Runway3D({items=looks,eyebrow='LE DÉFILÉ',title='Sur le podium
           if (off < -n / 2) off += n
           const abs = Math.abs(off)
           return (
-            <button
+            <Button variant="ghost"
               key={l.src}
               type="button"
               className={`runway-card${off === 0 ? ' is-active' : ''}`}
               style={{
-                transform: `translateX(${off * 58}%) translateZ(${-abs * 160}px) rotateY(${off * -24}deg)`,
-                opacity: abs > 3 ? 0 : 1 - abs * 0.18,
+                transform: `translateX(${off * 78}%) translateZ(${-abs * 180}px) rotateY(${off * -14}deg)`,
+                opacity: abs > 2 ? 0 : 1 - abs * 0.22,
                 zIndex: 20 - abs,
-                pointerEvents: abs > 3 ? 'none' : undefined,
+                pointerEvents: abs > 2 ? 'none' : undefined,
               }}
               aria-label={`Afficher ${l.title}`}
               aria-current={off === 0}
-              tabIndex={abs > 3 ? -1 : 0}
-              onClick={() => setActive(i)}
+              tabIndex={abs > 2 ? -1 : 0}
+              onClick={() => show.select(i)}
             >
-              <img src={l.src} alt={l.alt} loading={abs < 2 ? 'eager' : 'lazy'} />
+              <img src={l.src} alt={l.alt} loading={abs < 2 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
               <span className="runway-shine" aria-hidden="true" />
-            </button>
+            </Button>
           )
         })}
       </div>
-      <div className="runway-caption" aria-live="polite">
-        <span>{String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
-        <strong key={active}>{items[active]?.title}</strong>
-      </div>
-      <div className="runway-controls">
-        <button type="button" onClick={() => go(-1)} aria-label="Tenue précédente"><ChevronLeft size={20} /></button>
-        <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Reprendre le défilé' : 'Mettre le défilé en pause'}>{paused ? <Play size={18} /> : <Pause size={18} />}</button>
-        <button type="button" onClick={() => go(1)} aria-label="Tenue suivante"><ChevronRight size={20} /></button>
-      </div>
+      <PhotoShowControls items={items} current={active} paused={show.paused} reduced={show.reduced} onStep={show.step} onSelect={show.select} onPause={() => show.setPaused(p => !p)} onExpand={() => { show.setPaused(true); setSelected(active) }} />
+      <PhotoLightbox items={items.map(item => ({ name: item.title, image: item.src, category: 'Omar Wally Fashion' }))} selected={selected} onClose={() => setSelected(null)} onSelect={setSelected} />
     </section>
   )
 }

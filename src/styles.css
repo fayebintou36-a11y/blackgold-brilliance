@@ -742,6 +742,142 @@ h1,h2,h3 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0
 @media (prefers-reduced-motion: reduce) { .runway-card, .runway-card img { transition:none; } .runway-shine, .runway-caption strong { animation:none; } }
 .runway-head .eyebrow { justify-content:center; }
 
+/* Maison editorial direction — quiet light, generous typography, real silhouettes. */
+:root {
+ --motion-couture:cubic-bezier(.22,1,.36,1);
+ --show-shadow:0 28px 64px -28px color-mix(in oklab,var(--background) 85%,transparent);
+ --show-stage:oklch(.17 0 0);
+ --show-rule:color-mix(in oklab,var(--primary) 32%,transparent);
+ --show-panel:color-mix(in oklab,var(--background) 90%,transparent);
+}
+.site-header { position:sticky; top:0; height:86px; background:var(--show-panel); backdrop-filter:blur(16px); grid-template-columns:120px minmax(0,1fr) auto; }
+.site-header .brand-logo { width:66px; height:66px; }
+.desktop-nav { gap:30px; }
+.desktop-nav a { position:relative; padding:16px 0; font-size:11px; }
+.desktop-nav a::after { content:''; position:absolute; bottom:6px; left:0; right:0; height:1px; background:var(--primary); transform:scaleX(0); transform-origin:left; transition:transform .45s var(--motion-couture); }
+.desktop-nav a:hover::after,.desktop-nav a[data-status=active]::after { transform:scaleX(1); }
+.couture-button { position:relative; transition:background .3s,color .3s,transform .4s var(--motion-couture); }
+.couture-button svg,.text-link svg { transition:transform .4s var(--motion-couture); }
+.couture-button:hover svg,.text-link:hover svg { transform:translate(3px,-3px); }
+.maison-content .section-heading,.maison-content .signature-item,.maison-content .appointment-band,.maison-content .about-legend > div,.maison-content .about-legend-figure { transition:opacity .9s var(--motion-couture),transform .9s var(--motion-couture); }
+.maison-pending { opacity:0; transform:translateY(28px); }
+.maison-hero.senegal-hero.scene-hero { height:min(760px,calc(100svh - 156px)); min-height:590px; }
+.maison-hero.senegal-hero.scene-hero .scene-photo { left:0; width:100%; object-position:right center; object-fit:contain; }
+.maison-hero.senegal-hero.scene-hero::after { background:linear-gradient(90deg,var(--background) 0%,var(--background) 30%,color-mix(in oklab,var(--background) 88%,transparent) 41%,transparent 67%); }
+.maison-hero.senegal-hero.scene-hero .hero-content { width:53%; max-width:740px; padding:70px 0 70px 7%; }
+.maison-hero .hero-couture h1 { font-size:94px; line-height:.88; margin:30px 0 24px; letter-spacing:0; }
+.maison-hero .hero-couture h1 em { padding-left:.3em; }
+.maison-hero .hero-couture .eyebrow { font-size:9px; letter-spacing:0; }
+.maison-hero .hero-couture .hero-tagline { font-size:24px; line-height:1.35; letter-spacing:0; }
+.maison-hero .hero-description { max-width:370px; line-height:1.9; font-size:12px; }
+.maison-hero .hero-pillars li { letter-spacing:0; font-size:10px; }
+.maison-hero .couture-frame { inset:28px 3% 28px 57%; }
+.maison-hero .couture-seam { display:none; }
+.maison-hero .couture-label { left:auto; right:4%; bottom:86px; min-width:170px; background:var(--show-panel); border-left-width:1px; }
+.maison-hero .couture-label-number { font-size:26px; }
+.maison-hero .couture-label-number small,.maison-hero .couture-label-text span { letter-spacing:0; }
+.maison-hero .home-photo-controls { right:4%; bottom:36px; }
+.maison-hero .home-photo-dot,.maison-hero .home-photo-pause { width:40px; height:40px; }
+.maison-hero .hero-caption { display:none; }
+.maison-hero .hero-bottom { left:7%; bottom:24px; font-size:8px; }
+.maison-hero .hero-rule { margin:20px 0 16px; max-width:160px; }
+.maison-hero .hero-actions { margin-top:26px; }
+.signature-band { padding:28px 7%; background:var(--secondary); }
+.signature-item h3 { font-size:24px; }
+.signature-item p { font-size:10px; }
+.couture-ribbon { overflow:hidden; border-bottom:1px solid var(--border); padding:22px 0; background:var(--background); }
+.couture-ribbon-track { display:flex; width:max-content; animation:maison-ribbon 55s linear infinite; }
+.couture-ribbon-track > span { display:flex; align-items:center; gap:56px; padding-right:56px; font-size:11px; color:var(--muted-foreground); }
+.couture-ribbon svg { color:var(--primary); width:18px; height:18px; stroke-width:1; }
+@keyframes maison-ribbon { to { transform:translateX(-50%); } }
+.couture-show,.couture-show.atelier-ring-section { background:var(--background); position:relative; padding:76px 5% 54px; border-bottom:1px solid var(--border); }
+.couture-show .runway-head { max-width:900px; margin:auto; text-align:center; }
+.couture-show .runway-head h2 { font-size:58px; line-height:1.08; color:var(--foreground); margin:16px 0; text-wrap:balance; letter-spacing:0; }
+.couture-show .runway-head .eyebrow { font-size:10px; }
+.couture-show .runway-head p:last-child { font-size:12px; line-height:1.9; max-width:480px; }
+.couture-show .runway-stage { height:470px; margin-top:40px; perspective:1800px; touch-action:pan-y; user-select:none; }
+.couture-show .runway-card { width:300px; height:420px; aspect-ratio:auto; margin-left:-150px; border-radius:0; padding:0; box-shadow:var(--show-shadow); -webkit-box-reflect:unset; transition:transform 1.25s var(--motion-couture),opacity 1.1s,border-color .6s; }
+.couture-show .runway-card img { object-fit:contain; background:var(--show-stage); filter:none; pointer-events:none; }
+.couture-show .runway-card.is-active { border-color:var(--primary); box-shadow:var(--show-shadow); }
+.couture-show .runway-shine { display:none; }
+.couture-show .runway-floor { width:80%; height:90px; bottom:-10px; border:1px solid var(--show-rule); background:var(--show-stage); filter:none; transform:translateX(-50%) rotateX(74deg); }
+.show-caption-row { display:flex; align-items:center; justify-content:space-between; gap:20px; max-width:1040px; margin:16px auto 0; padding:24px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.couture-show .runway-caption { margin:0; align-items:flex-start; gap:9px; text-align:left; }
+.couture-show .runway-caption > span { display:flex; gap:12px; align-items:center; font-size:11px; letter-spacing:0; }
+.runway-caption i { width:36px; height:1px; background:var(--show-rule); }
+.couture-show .runway-caption strong { font-size:30px; line-height:1.15; letter-spacing:0; }
+.couture-show .runway-controls { margin:0; gap:8px; flex-shrink:0; }
+.couture-show .runway-controls button { width:46px; height:46px; border-color:var(--border); border-radius:50%; }
+.show-contact-sheet { display:flex; gap:10px; max-width:1040px; margin:24px auto 0; padding:2px 2px 14px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--primary) var(--secondary); }
+.show-thumbnail { position:relative; height:100px; width:72px; min-width:72px; flex-shrink:0; padding:0; border:1px solid var(--border); background:var(--show-stage); border-radius:0; overflow:hidden; opacity:.6; transition:opacity .3s,border-color .3s; }
+.show-thumbnail:hover,.show-thumbnail[aria-pressed=true] { opacity:1; background:var(--show-stage); border-color:var(--primary); }
+.show-thumbnail img { height:100%; width:100%; object-fit:contain; }
+.show-thumbnail span { position:absolute; bottom:0; right:0; padding:2px 6px; font-size:9px; background:var(--background); color:var(--foreground); }
+.couture-show .atelier-ring-stage { --g-w:260px; --ring-r:calc(var(--g-w)*2.8); height:450px; perspective:2200px; margin-top:46px; }
+.couture-show .atelier-garment { height:100%; border-radius:0; filter:none; box-shadow:var(--show-shadow); }
+.couture-show .atelier-garment img { object-fit:contain; background:var(--show-stage); }
+.couture-show .atelier-garment::after { border-style:solid; border-color:var(--border); }
+.couture-show .atelier-garment.is-active { box-shadow:var(--show-shadow); }
+.couture-show .atelier-floor { display:none; }
+.couture-show .atelier-hanger { border-width:1px; }
+.couture-show .atelier-ring { transition:transform 1.4s var(--motion-couture); }
+.editorial-section { padding-top:88px; padding-bottom:88px; }
+.section-heading h2 { font-size:52px; }
+.gallery-hd article:hover .collection-image { transform:none; }
+.gallery-hd .collection-image { border:1px solid var(--border); box-shadow:none; }
+.appointment-band { padding:76px 6%; background:var(--secondary); }
+.appointment-band h2 { font-size:54px; line-height:1.12; }
+.footer-wordmark { font-family:var(--font-heading); font-size:96px; line-height:1; padding-bottom:40px; margin-bottom:40px; border-bottom:1px solid var(--border); color:var(--foreground); }
+.footer-wordmark em { color:var(--primary); }
+.nve-orbs { display:none; }
+@media(min-width:1500px) { .maison-hero.senegal-hero.scene-hero .hero-content { padding-left:10%; padding-top:90px; } .maison-hero .hero-couture h1 { font-size:112px; } }
+@media(max-width:1100px) and (min-width:761px) { .desktop-nav { gap:18px; } .site-header { padding-inline:4%; grid-template-columns:82px minmax(0,1fr) auto; } .maison-hero .hero-couture h1 { font-size:76px; } .maison-hero.senegal-hero.scene-hero .hero-content { padding-left:5%; } .maison-hero .hero-couture .hero-tagline { font-size:21px; } }
+@media(max-width:760px) {
+ .site-header { height:80px; grid-template-columns:minmax(0,1fr) auto; }
+ .maison-hero.senegal-hero.scene-hero { height:auto; min-height:0; }
+ .maison-hero .home-photo-stage { height:300px; position:relative; }
+ .maison-hero.senegal-hero.scene-hero .scene-photo { height:100%; width:100%; left:0; object-position:center; opacity:0; }
+ .maison-hero.senegal-hero.scene-hero .scene-photo-active { opacity:1; }
+ .maison-hero .couture-frame { inset:14px; }
+ .maison-hero .couture-label { left:16px; right:auto; bottom:16px; min-width:0; max-width:150px; padding:8px 12px; gap:4px; }
+ .maison-hero .couture-label-number { font-size:20px; }
+ .maison-hero .couture-label-text em { font-size:16px; }
+ .maison-hero .home-photo-controls { right:16px; top:246px; bottom:auto; background:var(--show-panel); }
+ .maison-hero .home-photo-dot,.maison-hero .home-photo-pause { width:34px; height:40px; }
+ .maison-hero.senegal-hero.scene-hero .hero-content.hero-couture { width:100%; max-width:none; padding:24px 6% 28px; }
+ .maison-hero .hero-couture h1 { font-size:52px; line-height:.95; margin:18px 0; }
+ .maison-hero .hero-couture .hero-tagline { font-size:22px; }
+ .maison-hero .hero-couture .hero-description { font-size:13px; line-height:1.8; }
+ .maison-hero .hero-pillars { margin:18px 0 0; }
+ .maison-hero .hero-actions { margin-top:22px; padding-right:60px; }
+ .signature-band { padding:22px 5%; }
+ .signature-item h3 { font-size:19px; }
+ .signature-item p { display:none; }
+ .couture-ribbon { padding:18px 0; }
+ .couture-ribbon-track > span { gap:28px; padding-right:28px; font-size:9px; }
+ .couture-show { padding:48px 20px 36px; }
+ .couture-show .runway-head h2 { font-size:36px; }
+ .couture-show .runway-head p:last-child { font-size:12px; }
+ .couture-show .runway-stage { height:355px; margin-top:28px; perspective:1200px; }
+ .couture-show .runway-card { width:220px; margin-left:-110px; height:308px; }
+ .couture-show .runway-floor { bottom:8px; }
+ .show-caption-row { align-items:flex-start; flex-direction:column; gap:20px; padding:20px 0; margin-top:0; }
+ .couture-show .runway-caption strong { font-size:25px; }
+ .couture-show .runway-controls { width:100%; justify-content:flex-start; }
+ .couture-show .runway-controls button:last-child { margin-left:4px; }
+ .show-contact-sheet { gap:8px; margin-top:20px; }
+ .show-thumbnail { width:58px; min-width:58px; height:82px; }
+ .couture-show .atelier-ring-stage { --g-w:210px; height:360px; perspective:1400px; margin-top:32px; }
+ .editorial-section { padding:52px 6%; }
+ .section-heading h2 { font-size:38px; }
+ .appointment-band { padding:54px 6%; }
+ .appointment-band h2 { font-size:38px; }
+ .footer-wordmark { font-size:46px; line-height:1.1; padding-bottom:28px; margin-bottom:28px; }
+ .footer-wordmark em { display:block; }
+}
+@media(max-width:350px) { .maison-hero .home-photo-stage { height:300px; } .maison-hero .home-photo-controls { top:246px; right:12px; } .maison-hero .home-photo-dot,.maison-hero .home-photo-pause { width:30px; } .maison-hero .hero-couture h1 { font-size:48px; } .couture-show .runway-head h2 { font-size:32px; } .couture-show .atelier-ring-stage { --g-w:190px; height:330px; } }
+@media(prefers-reduced-motion:reduce) { .maison-pending { opacity:1; transform:none; } .couture-ribbon-track { animation:none; } .couture-button:hover svg,.text-link:hover svg { transform:none; } }
+
 img.img-unavailable { visibility: visible; color: transparent; background: radial-gradient(circle at center, color-mix(in oklab, var(--primary) 18%, transparent), var(--background) 70%); outline: 1px solid color-mix(in oklab, var(--primary) 35%, transparent); outline-offset: -1px; }
 
 /* Galerie HD : relief 3D au survol */

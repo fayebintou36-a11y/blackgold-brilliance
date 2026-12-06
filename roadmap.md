@@ -28,3 +28,8 @@ Appointment management remains a later stage.
 - [x] Version confirmed: Lovable Cloud.
 - [x] Add branded (installable; offline skipped) installability, guarded offline support and mobile-first presentation to the confirmed version, preserving features and data.
 - [ ] Verify phone/tablet layouts, photos, navigation, installation/offline behavior and authenticated administration; report device and external-deployment limitations.
+
+## Couture visual refinement
+- [x] Refine homepage, navigation and shared editorial motion while preserving photographs and content.
+- [x] Enhance runway and gallery presentations with deliberate timing, thumbnails and full-photo viewing.
+- [x] Verify mobile/desktop navigation, slideshow controls, reduced motion and build health on simulated viewports; physical-device and external deployment checks remain outside this visual update.

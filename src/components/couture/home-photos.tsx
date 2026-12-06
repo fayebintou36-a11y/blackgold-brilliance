@@ -36,7 +36,7 @@ export function HomePhotos() {
       {photos.map((photo, index) => <img key={photo.source.url} className={`hero-image scene-photo${active === index ? ' scene-photo-active' : ''}`} src={photo.source.url} alt={photo.alt} aria-hidden={active !== index} width={index === 0 ? 768 : 720} height={index === 0 ? 1064 : 1280} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
       <span className="couture-frame" aria-hidden="true"><i /><i /><i /><i /></span>
       <span className="couture-seam" aria-hidden="true" />
-      <div className="couture-label" aria-live="polite">
+      <div className="couture-label" aria-live={paused || reduced ? 'polite' : 'off'}>
         <span className="couture-label-number">{String(active + 1).padStart(2, '0')}<small> / {String(photos.length).padStart(2, '0')}</small></span>
         <span className="couture-label-text" key={active}><em>{photos[active]?.title}</em><span>{photos[active]?.detail}</span></span>
         {!reduced && !paused && <span className="couture-progress" key={`p${active}`} aria-hidden="true" />}
