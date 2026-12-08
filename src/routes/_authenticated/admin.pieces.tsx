@@ -15,13 +15,13 @@ type Piece = {
   description: string
   image_url: string
   sort_order: number
-  section: 'creations' | 'galerie'
+  section: 'creations' | 'galerie' | 'realisations'
   featured: boolean
 }
 
-const empty = { name: '', category: '', description: '', image_url: '', sort_order: 0, section: 'creations' as 'creations' | 'galerie', featured: false }
+const empty = { name: '', category: '', description: '', image_url: '', sort_order: 0, section: 'creations' as 'creations' | 'galerie' | 'realisations', featured: false }
 
-const sectionLabels: Record<string, string> = { creations: 'Nos créations', galerie: 'Galerie' }
+const sectionLabels: Record<string, string> = { creations: 'Nos créations', galerie: 'Galerie', realisations: 'Réalisations' }
 
 export const Route = createFileRoute('/_authenticated/admin/pieces')({
   head: () => ({ meta: [...pageHead('Photos — Administration', 'Gestion sécurisée de la maison Omar Wally Fashion.').meta, { name: 'robots', content: 'noindex' }] }),
@@ -88,9 +88,10 @@ function AdminPieces() {
       <form className="admin-form" onSubmit={onSubmit}>
         <h2>{form.id ? 'Modifier la photo' : 'Nouvelle photo'}</h2>
         <AdminField label="Rubrique">
-          <select value={form.section} onChange={(e) => setForm({ ...form, section: e.target.value as 'creations' | 'galerie' })}>
+          <select value={form.section} onChange={(e) => setForm({ ...form, section: e.target.value as 'creations' | 'galerie' | 'realisations' })}>
             <option value="creations">Nos créations</option>
             <option value="galerie">Galerie</option>
+            <option value="realisations">Réalisations d’exception</option>
           </select>
         </AdminField>
         <AdminField label="Titre"><input required minLength={2} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></AdminField>
@@ -98,7 +99,7 @@ function AdminPieces() {
         <AdminField label="Description"><textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></AdminField>
         <AdminImage value={form.image_url} onChange={(image_url) => setForm({ ...form, image_url })} />
         <AdminField label="Ordre d’affichage"><input type="number" min={0} value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} /></AdminField>
-        <label className="admin-checkbox"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /><span>Mettre en avant sur la page d’accueil</span></label>
+        <label className="admin-checkbox"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /><span>Mettre en avant (accueil, ou photo principale pour les réalisations)</span></label>
         <div className="admin-form-actions">
           <Button variant="couture" type="submit" disabled={busy}>{form.id ? 'ENREGISTRER' : <><Plus size={14} /> AJOUTER</>}</Button>
           {form.id && <Button variant="coutureOutline" type="button" onClick={() => setForm(empty)}>ANNULER</Button>}

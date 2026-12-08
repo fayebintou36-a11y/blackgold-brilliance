@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreationsRouteImport } from './routes/creations'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as RealisationsRouteImport } from './routes/realisations'
 import { Route as RendezVousRouteImport } from './routes/rendez-vous'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -71,6 +72,11 @@ const GalerieRoute = GalerieRouteImport.update({
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealisationsRoute = RealisationsRouteImport.update({
+  id: '/realisations',
+  path: '/realisations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RendezVousRoute = RendezVousRouteImport.update({
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/creations': typeof CreationsRoute
   '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/realisations': typeof RealisationsRoute
   '/rendez-vous': typeof RendezVousRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/creations': typeof CreationsRoute
   '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/realisations': typeof RealisationsRoute
   '/rendez-vous': typeof RendezVousRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/creations': typeof CreationsRoute
   '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/realisations': typeof RealisationsRoute
   '/rendez-vous': typeof RendezVousRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/creations'
     | '/galerie'
     | '/mentions-legales'
+    | '/realisations'
     | '/rendez-vous'
     | '/reset-password'
     | '/services'
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/creations'
     | '/galerie'
     | '/mentions-legales'
+    | '/realisations'
     | '/rendez-vous'
     | '/reset-password'
     | '/services'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/creations'
     | '/galerie'
     | '/mentions-legales'
+    | '/realisations'
     | '/rendez-vous'
     | '/reset-password'
     | '/services'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   CreationsRoute: typeof CreationsRoute
   GalerieRoute: typeof GalerieRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  RealisationsRoute: typeof RealisationsRoute
   RendezVousRoute: typeof RendezVousRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
@@ -331,6 +344,13 @@ declare module '@tanstack/react-router' {
       path: '/mentions-legales'
       fullPath: '/mentions-legales'
       preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/realisations': {
+      id: '/realisations'
+      path: '/realisations'
+      fullPath: '/realisations'
+      preLoaderRoute: typeof RealisationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rendez-vous': {
@@ -444,6 +464,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreationsRoute: CreationsRoute,
   GalerieRoute: GalerieRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  RealisationsRoute: RealisationsRoute,
   RendezVousRoute: RendezVousRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,

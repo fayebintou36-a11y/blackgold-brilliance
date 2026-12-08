@@ -15,7 +15,7 @@ export const creations: Creation[] = [
   { name: 'Signature noire', category: 'Mode homme', description: 'La profondeur du noir rencontre la force des motifs et la précision du détail.', image: black.url, illustrative: false, framing: 'collection-black', featured: false },
 ]
 
-export function useCreations(section: 'creations' | 'galerie' = 'creations'): Creation[] {
+export function useCreations(section: 'creations' | 'galerie' | 'realisations' = 'creations'): Creation[] {
   const content = usePublicContent()
   const rows = content.pieces.filter((p) => p.section === section)
   if (rows.length === 0 && section === 'creations') return creations
