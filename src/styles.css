@@ -777,6 +777,8 @@ h1,h2,h3 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0
 .maison-hero .couture-label-number { font-size:26px; }
 .maison-hero .couture-label-number small,.maison-hero .couture-label-text span { letter-spacing:0; }
 .maison-hero .home-photo-controls { right:4%; bottom:36px; }
+.maison-hero .home-event-label { max-width:340px; }
+.maison-hero .home-event-label .couture-label-text span { text-transform:none; font-size:12px; line-height:1.5; letter-spacing:0; }
 .maison-hero .home-photo-dot,.maison-hero .home-photo-pause { width:40px; height:40px; }
 .maison-hero .hero-caption { display:none; }
 .maison-hero .hero-bottom { left:7%; bottom:24px; font-size:8px; }
@@ -842,6 +844,8 @@ h1,h2,h3 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0
  .maison-hero .couture-label { left:16px; right:auto; bottom:16px; min-width:0; max-width:150px; padding:8px 12px; gap:4px; }
  .maison-hero .couture-label-number { font-size:20px; }
  .maison-hero .couture-label-text em { font-size:16px; }
+ .maison-hero .home-event-label { max-width:180px; }
+ .maison-hero .home-event-label .couture-label-text span { display:block; font-size:10px; }
  .maison-hero .home-photo-controls { right:16px; top:246px; bottom:auto; background:var(--show-panel); }
  .maison-hero .home-photo-dot,.maison-hero .home-photo-pause { width:34px; height:40px; }
  .maison-hero.senegal-hero.scene-hero .hero-content.hero-couture { width:100%; max-width:none; padding:24px 6% 28px; }
