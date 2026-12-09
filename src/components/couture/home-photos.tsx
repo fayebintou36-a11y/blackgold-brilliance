@@ -9,6 +9,9 @@ import silhouettes from '@/assets/realisations/gendarmerie-6.jpeg.asset.json'
 import reception from '@/assets/realisations/gendarmerie-8.jpeg.asset.json'
 import ceremony from '@/assets/realisations/gendarmerie-9.jpeg.asset.json'
 import portrait from '@/assets/realisations/gendarmerie-10.jpeg.asset.json'
+import trio from '@/assets/realisations/gendarmerie-11.jpeg.asset.json'
+import duo from '@/assets/realisations/gendarmerie-12.jpeg.asset.json'
+import guests2 from '@/assets/realisations/gendarmerie-13.jpeg.asset.json'
 
 const occasion = 'Dans le cadre de la célébration des 20 ans de l’intégration du personnel féminin dans la Gendarmerie nationale'
 
@@ -21,6 +24,9 @@ const photos = [
   { source: reception, alt: 'Photographie de groupe pendant la réception', width: 810, height: 1080 },
   { source: ceremony, alt: 'Photographie de groupe lors de la cérémonie', width: 1009, height: 1080 },
   { source: portrait, alt: 'Portrait de groupe devant le décor de la célébration', width: 810, height: 1080 },
+  { source: trio, alt: 'Deux femmes en robes bleu marine à ceinture dorée et un homme en costume gris', width: 810, height: 1080 },
+  { source: duo, alt: 'Deux femmes en robes bleu marine brodées d’or devant le décor de la cérémonie', width: 607, height: 1080 },
+  { source: guests2, alt: 'Un gendarme en uniforme, un homme en costume et une femme en robe bleu marine brodée d’or', width: 810, height: 1080 },
 ]
 
 export function HomePhotos() {
