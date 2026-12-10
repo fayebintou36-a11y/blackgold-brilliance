@@ -74,7 +74,7 @@ function Realisations() {
     <section className="exception-film" aria-labelledby="celebration-film-title">
       <div className="exception-film-copy">
         <span className="eyebrow">Le film de l’événement</span>
-        <h2 id="celebration-film-title">La célébration <em>en mouvement.</em></h2>
+        <h2 id="celebration-film-title">Les femmes de la Gendarmerie, <em>les 20 ans, ça se fête.</em></h2>
         <p>Revivez l’ambiance de cet anniversaire exceptionnel et découvrez les tenues Omar Wally Fashion portées pendant la célébration, entre élégance, fierté et savoir-faire sénégalais.</p>
         <div className="exception-film-meta" aria-label="Informations sur la vidéo"><span>20 ans</span><span>Film · 32 secondes</span></div>
       </div>
