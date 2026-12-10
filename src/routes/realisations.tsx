@@ -6,6 +6,8 @@ import { Site, AppointmentBand } from '@/components/couture/site'
 import { useCreations } from '@/components/couture/collections'
 import { usePageText } from '@/components/couture/editable-text'
 import { PhotoLightbox } from '@/components/couture/photo-lightbox'
+import celebrationFilm from '@/assets/realisations/realisations-gendarmerie.mp4.asset.json'
+import celebrationPoster from '@/assets/realisations/realisations-gendarmerie-affiche-elegante.jpg.asset.json'
 
 const SITE = 'https://omarwallyfashion.com'
 const TITLE = 'Omar Wally Fashion — 20 ans de l’intégration du personnel féminin dans la Gendarmerie nationale'
@@ -68,6 +70,24 @@ function Realisations() {
         <span className="exception-frame" aria-hidden="true" />
         <span className="exception-caption">{main.name}</span>
       </Button>}
+    </section>
+    <section className="exception-film" aria-labelledby="celebration-film-title">
+      <div className="exception-film-copy">
+        <span className="eyebrow">Le film de l’événement</span>
+        <h2 id="celebration-film-title">La célébration <em>en mouvement.</em></h2>
+        <p>Revivez l’ambiance de cet anniversaire exceptionnel et découvrez les tenues Omar Wally Fashion portées pendant la célébration, entre élégance, fierté et savoir-faire sénégalais.</p>
+        <div className="exception-film-meta" aria-label="Informations sur la vidéo"><span>20 ans</span><span>Film · 32 secondes</span></div>
+      </div>
+      <div className="exception-film-stage">
+        <span className="exception-film-index" aria-hidden="true">FILM — 01</span>
+        <div className="exception-film-frame">
+          <video controls playsInline preload="metadata" width={576} height={1024} poster={celebrationPoster.url} aria-label="Film de la célébration des 20 ans de l’intégration du personnel féminin dans la Gendarmerie nationale du Sénégal">
+            <source src={celebrationFilm.url} type="video/mp4" />
+            Votre navigateur ne peut pas lire cette vidéo. <a href={celebrationFilm.url}>Ouvrir le film de la célébration</a>.
+          </video>
+        </div>
+        <p className="exception-film-caption"><span>OMAR WALLY FASHION</span>L’élégance dans chaque détail.</p>
+      </div>
     </section>
     <section className="editorial-section exception-gallery-section">
       <div className="section-heading"><span className="eyebrow">La galerie</span><h2>Les tenues, les détails, l’événement</h2></div>

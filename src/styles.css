@@ -1091,3 +1091,24 @@ img.img-unavailable { visibility: visible; color: transparent; background: radia
 @keyframes exception-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (max-width:860px){.exception-hero{grid-template-columns:1fr}.exception-main{order:-1;max-width:520px;margin:0 auto 1rem}.exception-frame{inset:-10px 10px 10px -10px}.exception-expand{opacity:1}}
 @media (prefers-reduced-motion:reduce){.exception-main img,.exception-tile{animation:none}.exception-tile-button img{transition:none}}
+
+/* Film de la célébration */
+.exception-film{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,430px);gap:clamp(2.5rem,8vw,8rem);align-items:center;max-width:1400px;margin:0 auto;padding:clamp(4rem,8vw,7rem) clamp(1.25rem,6vw,6rem);border-top:1px solid color-mix(in oklab,var(--primary) 22%,transparent);border-bottom:1px solid color-mix(in oklab,var(--primary) 22%,transparent);overflow:hidden}
+.exception-film:before{content:"20";position:absolute;z-index:-1;left:-.04em;bottom:-.24em;font-family:var(--font-display,serif);font-size:clamp(15rem,34vw,32rem);line-height:1;color:color-mix(in oklab,var(--primary) 4%,transparent);pointer-events:none}
+.exception-film-copy{max-width:590px;animation:exception-in .9s var(--motion-couture,ease) both}
+.exception-film-copy h2{font-family:var(--font-display,serif);font-size:clamp(2.5rem,5vw,4.8rem);font-weight:400;line-height:1.02;margin:1.1rem 0 1.5rem;color:var(--foreground)}
+.exception-film-copy h2 em{display:block;color:var(--primary);font-weight:400}
+.exception-film-copy>p{max-width:50ch;color:var(--muted-foreground);line-height:1.9}
+.exception-film-meta{display:flex;align-items:center;gap:1.25rem;margin-top:2rem;color:var(--primary);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.exception-film-meta span+span{display:flex;align-items:center;gap:1.25rem}
+.exception-film-meta span+span:before{content:"";width:34px;height:1px;background:var(--primary)}
+.exception-film-stage{position:relative;width:100%;max-width:430px;justify-self:end;padding:1rem 1rem 0;animation:exception-in 1.1s var(--motion-couture,ease) both}
+.exception-film-stage:before{content:"";position:absolute;inset:0 0 3.5rem;border:1px solid color-mix(in oklab,var(--primary) 65%,transparent);pointer-events:none}
+.exception-film-index{position:absolute;right:0;top:-1.7rem;color:var(--primary);font-size:.62rem;letter-spacing:.22em}
+.exception-film-frame{position:relative;background:var(--card);box-shadow:0 28px 70px -32px color-mix(in oklab,var(--foreground) 75%,transparent);overflow:hidden}
+.exception-film-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--card);object-fit:contain}
+.exception-film-caption{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 0;color:var(--muted-foreground);font-family:var(--font-display,serif);font-size:1rem;font-style:italic}
+.exception-film-caption span{color:var(--primary);font-family:var(--font-body,sans-serif);font-size:.56rem;font-style:normal;letter-spacing:.18em;line-height:1.7}
+@media (max-width:860px){.exception-film{grid-template-columns:minmax(0,1fr);gap:3.5rem}.exception-film-copy{max-width:650px}.exception-film-stage{justify-self:center;max-width:390px}.exception-film:before{left:auto;right:-.08em}}
+@media (max-width:480px){.exception-film{padding-top:3.5rem;padding-bottom:3.5rem}.exception-film-copy h2{font-size:2.65rem}.exception-film-copy>p{font-size:.9rem}.exception-film-stage{padding:.65rem .65rem 0}.exception-film-stage:before{bottom:3.8rem}.exception-film-caption{font-size:.9rem}.exception-film-caption span{font-size:.5rem;letter-spacing:.12em}}
+@media (prefers-reduced-motion:reduce){.exception-film-copy,.exception-film-stage{animation:none}}
